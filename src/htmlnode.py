@@ -21,8 +21,8 @@ class HTMLNode():
         return f"HTML Node has the following attributes: {self.tag}, {self.value}, {self.children}, {self.props}"
     
 class LeafNode(HTMLNode):
-    def __init__(self, tag, value,  props=None):
-        super().__init__(tag, value, props)
+    def __init__(self, tag, value, props=None):
+        super().__init__(tag, value, None, props)
 
     def to_html(self):
         if self.value == None:
@@ -30,8 +30,22 @@ class LeafNode(HTMLNode):
         if self.tag == None:
             return self.value
         else:
-            return f"<{self.tag}>{self.value}</{self.tag}>"
-       
+            return f"<{self.tag}>{self.value}</{self.tag}>"  
        
     def __repr__(self):
         return f"HTML Node has the following attributes: {self.tag}, {self.value}, {self.props}"
+    
+class ParentNode(HTMLNode):
+    def __init__(self, tag, children=None, props=None):
+        super().__init__(tag, None, children, props)
+
+    def to_html(self):
+        child_block = ""
+        if self.tag == None:
+            raise ValueError ("No tags")
+        if self.children == None:
+            raise ValueError ("No children specified")
+        else:
+            for child in self.children:
+                child_block += child.to_html()
+            return f'<{self.tag}>{child_block}</{self.tag}>'
