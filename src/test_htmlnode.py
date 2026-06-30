@@ -1,5 +1,5 @@
 import unittest
-from htmlnode import HTMLNode
+from htmlnode import HTMLNode, LeafNode
 
 class TestHTMLNode(unittest.TestCase):
     def test_props_with_nothing(self):
@@ -26,3 +26,15 @@ class TestHTMLNode(unittest.TestCase):
         result = node.props_to_html()
         result2 = node2.props_to_html()
         self.assertEqual(result, result2)
+
+    def test_leaf_to_html_p(self):
+        node = LeafNode("p", "Hello, world!")
+        self.assertEqual(node.to_html(), "<p>Hello, world!</p>")
+
+    def test_embolden(self):
+        node = LeafNode("b", "Excuse you?")
+        self.assertEqual(node.to_html(), "<b>Excuse you?</b>")
+
+    def test_itialics(self):
+        node = LeafNode("i", "Pisa? Pizza.")
+        self.assertEqual(node.to_html(), "<i>Pisa? Pizza.</i>")
