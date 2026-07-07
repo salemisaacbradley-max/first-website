@@ -30,7 +30,7 @@ class LeafNode(HTMLNode):
         if self.tag == None:
             return self.value
         else:
-            return f"<{self.tag}>{self.value}</{self.tag}>"  
+            return f"<{self.tag}{self.props_to_html()}>{self.value}</{self.tag}>"  
        
     def __repr__(self):
         return f"HTML Node has the following attributes: {self.tag}, {self.value}, {self.props}"
@@ -48,4 +48,5 @@ class ParentNode(HTMLNode):
         else:
             for child in self.children:
                 child_block += child.to_html()
-            return f'<{self.tag}>{child_block}</{self.tag}>'
+            #if child_block 
+            return f'<{self.tag}{self.props_to_html()}>{child_block}</{self.tag}>'

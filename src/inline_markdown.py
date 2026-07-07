@@ -5,11 +5,12 @@ import re
 def split_nodes_delimiter(old_nodes: list[TextNode], delimiter: str, text_type: TextType) -> list[TextNode]:
     nodes_list = []
     for old_node in old_nodes:
+        #print(repr(old_node.text))
         sections = old_node.text.split(delimiter)
-        if len(sections) % 2 == 0:
-            raise Exception (f"Unpaired {delimiter}")
         if old_node.text_type != TextType.TEXT:
             nodes_list.append(old_node)
+        elif len(sections) % 2 == 0:
+            raise Exception (f"Unpaired {delimiter}")
         else:
             for i in range(len(sections)):
                 if i % 2 == 0:
@@ -45,7 +46,7 @@ def split_nodes_image(old_nodes: list[TextNode]) -> list[TextNode]:
                 remaining_text = remaining_text.split(f"![{alt_text}]({target_link})", 1)
                 if remaining_text[0] != "":
                     nodes_list.append(TextNode(remaining_text[0], TextType.TEXT))
-                nodes_list.append(TextNode(alt_text, TextType.IMAGES, target_link))
+                nodes_list.append(TextNode(alt_text, TextType.IMAGE, target_link))
                 remaining_text = remaining_text[1]
         if remaining_text != "":
             nodes_list.append(TextNode(remaining_text, TextType.TEXT))
@@ -76,9 +77,10 @@ def split_nodes_link(old_nodes: list[TextNode]) -> list[TextNode]:
 
 def text_to_textnodes(text):
     origin_node = [TextNode(text, TextType.TEXT)]
-    embolden = split_nodes_delimiter(origin_node, "**", TextType.BOLD)
+    #print(repr(origin_node.text))
+    zelda = split_nodes_link(origin_node)
+    imagine = split_nodes_image(zelda)
+    embolden = split_nodes_delimiter(imagine, "**", TextType.BOLD)
     italica = split_nodes_delimiter(embolden, "_", TextType.ITALIC)
     anderson = split_nodes_delimiter(italica, "`", TextType.CODE)
-    zelda = split_nodes_link(anderson)
-    imagine = split_nodes_image(zelda)
-    return imagine
+    return anderson

@@ -80,9 +80,8 @@ def markdown_to_html_node(markdown):
                 split_quote = block.split("\n")
                 quote_lines = []
                 for split in split_quote:
-                    split_text = split.split(" ", 1)
-                    bare_text = split_text[1]
-                    bare_text = bare_text.replace("\n", " ")
+                    not_greater = split.strip(">")
+                    bare_text = not_greater.strip()
                     quote_lines.append(bare_text)
                 html = " ".join(quote_lines)
                 html_nodes = ParentNode("blockquote", text_to_children(html))
