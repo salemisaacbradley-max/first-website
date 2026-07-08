@@ -1,6 +1,7 @@
 import re
 from blocks import markdown_to_html_node
 import os
+from pathlib import Path
 def extract_title(markdown):
      if re.match("^# ", markdown):
           header = markdown.split("\n", 1)
@@ -22,4 +23,15 @@ def generate_page(from_path, template_path, dest_path):
      os.makedirs(os.path.dirname(dest_path), exist_ok=True)
      with open(dest_path, "w") as w:
           w.write(template_con)
-     
+
+
+def generate_pages_recursive(dir_path_content, template_path, dest_dir_path): #./content, ./template.html, 
+     for entry in os.listdir(dir_path_content):
+          if os.path.isfile(os.path.join(dir_path_content, entry)) == True:
+               html_replacement = entry.replace(".md", ".html")
+               generate_page(os.path.join(dir_path_content, entry), template_path, os.path.join(dest_dir_path, html_replacement))
+          else:
+               new_path = os.path.join(dir_path_content, entry)
+               
+               new_dest_path = os.path.join(dest_dir_path, entry) #ditto
+               generate_pages_recursive(new_path, template_path, new_dest_path)

@@ -2,7 +2,7 @@ from textnode import TextType
 from textnode import TextNode
 import os
 import shutil
-from formatting import generate_page
+from formatting import generate_page, generate_pages_recursive
 
 def copy_to_public(src, dst):
     directory_path_destination = dst #"./public"
@@ -22,7 +22,7 @@ def main():
     shutil.rmtree("./public")
     os.mkdir("./public")
     copy_to_public("./static", "./public")
-    generate_page("./content/index.md", "./template.html", "./public/index.html")
+    generate_pages_recursive("./content", "./template.html", "./public")
 
 
 main()
