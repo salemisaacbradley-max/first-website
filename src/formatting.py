@@ -20,8 +20,9 @@ def generate_page(from_path, template_path, dest_path, basepath):
      title = extract_title(mark_con)
      template_con = template_con.replace("{{ Title }}", title)
      template_con = template_con.replace("{{ Content }}", html_file)
-     template_con = template_con.replace('href"=/', f'href="{basepath}')
-     template_con = template_con.replace('src"=/', f'src="{basepath}')
+     #print(basepath)
+     template_con = template_con.replace('href="/', f'href="{basepath}')
+     template_con = template_con.replace('src="/', f'src="{basepath}')
      os.makedirs(os.path.dirname(dest_path), exist_ok=True)
      with open(dest_path, "w") as w:
           w.write(template_con)
